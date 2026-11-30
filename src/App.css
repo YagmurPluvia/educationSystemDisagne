@@ -317,3 +317,120 @@
   color: #0f4c5c;
   font-size: 13px;
 }
+.library {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid #b9c5cc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2a37;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.topic:hover {
+  background: #eef3f5;
+}
+
+.topic.active {
+  background: #dff1ee;
+  border-color: #2a9d8f;
+  font-weight: 600;
+}
+
+.topic.hard {
+  border-left: 5px solid #e36414;
+}
+
+.topic small {
+  color: #b5540b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topic-view {
+  background: #f3f6f8;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 200px;
+}
+
+.topic-view h3 {
+  margin-top: 0;
+}
+
+.try {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid #b9c5cc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2a37;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.next.secondary {
+  background: #ffffff;
+  color: #0f4c5c;
+  border: 2px solid #0f4c5c;
+}
+
+@media (max-width: 900px) {
+  .library {
+    grid-template-columns: 1fr;
+  }
+} 
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #b9c5cc;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.error {
+  color: #b5540b;
+  font-weight: 600;
+  font-size: 14px;
+}
