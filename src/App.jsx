@@ -5,16 +5,13 @@ import LessonCard from './components/LessonCard'
 import BadgeList from './components/BadgeList'
 import Summary from './components/Summary'
 import TestForm from './components/TestForm'
+import TopicLibrary from './components/TopicLibrary'
 import { getEarnedIds } from './gamification/badges'
 import { createQueue, answerCurrent } from './adaptive/scheduler'
-import { compare } from './assessment/score'
+import { compare, scoreTest } from './assessment/score'
 import { loadLog, appendEvent, clearLog } from './analytics/log'
-import {
-  loadProgress,
-  saveProgress,
-  clearProgress,
-  DEFAULT_STATE,
-} from './storage/progress'
+import { loadParticipant, clearParticipant } from './storage/participant'
+import { loadProgress, saveProgress, clearProgress } from './storage/progress'
 import './App.css'
 
 const POINTS_NEW = 10
@@ -49,6 +46,11 @@ const initial = {
   ...saved,
   queue: isValidQueue(saved.queue) ? saved.queue : createQueue(allIds),
   phase: PHASE_LABELS[saved.phase] ? saved.phase : 'pre',
+  retakes: Array.isArray(saved.retakes) ? saved.retakes : [],
+  libraryViews:
+    saved.libraryViews && typeof saved.libraryViews === 'object'
+      ? saved.libraryViews
+      : {},
 }
 
 function App() {
@@ -63,8 +65,12 @@ function App() {
   const [phase, setPhase] = useState(initial.phase)
   const [preAnswers, setPreAnswers] = useState(initial.preAnswers)
   const [postAnswers, setPostAnswers] = useState(initial.postAnswers)
+  const [retakes, setRetakes] = useState(initial.retakes)
+  const [libraryViews, setLibraryViews] = useState(initial.libraryViews)
+  const [view, setView] = useState('main')
   const [events, setEvents] = useState(() => loadLog())
   const startRef = useRef(Date.now())
+  const participant = loadParticipant()
 
   const total = lessons.length
   const finished = queue.length === 0
@@ -100,6 +106,8 @@ function App() {
       phase,
       preAnswers,
       postAnswers,
+      retakes,
+      libraryViews,
       ...partial,
     })
   }
@@ -157,26 +165,60 @@ function App() {
     persist({ postAnswers: answers, phase: 'done' })
   }
 
+  function openTopic(id) {
+    const updated = { ...libraryViews, [id]: (libraryViews[id] || 0) + 1 }
+    setLibraryViews(updated)
+    persist({ libraryViews: updated })
+  }
+
+  function finishRetake(answers) {
+    const score = scoreTest(tests.B, answers)
+    const updated = [
+      ...retakes,
+      { t: Date.now(), answers, correct: score.correct, total: score.total },
+    ]
+    setRetakes(updated)
+    setView('main')
+    persist({ retakes: updated })
+  }
+
   function reset() {
+    if (
+      !window.confirm(
+        'Tüm ilerleme, kayıtlar ve katılımcı kodu silinecek. Emin misin?'
+      )
+    ) {
+      return
+    }
     clearProgress()
     clearLog()
-    setEvents([])
-    setQueue(createQueue(allIds))
-    setPending(null)
-    setStep(0)
-    startRef.current = Date.now()
-    setPoints(DEFAULT_STATE.points)
-    setStreak(DEFAULT_STATE.streak)
-    setBestStreak(DEFAULT_STATE.bestStreak)
-    setCorrect(DEFAULT_STATE.correct)
-    setFirstTry(DEFAULT_STATE.firstTry)
-    setPhase(DEFAULT_STATE.phase)
-    setPreAnswers(DEFAULT_STATE.preAnswers)
-    setPostAnswers(DEFAULT_STATE.postAnswers)
+    clearParticipant()
+    window.location.reload()
   }
 
   let content
-  if (phase === 'pre') {
+  if (view === 'library') {
+    content = (
+      <TopicLibrary
+        lessons={lessons}
+        events={events}
+        onOpenTopic={openTopic}
+        onBack={() => setView('main')}
+        backLabel={phase === 'done' ? 'Özete dön' : 'Geri dön'}
+        onRetake={phase === 'done' ? () => setView('retake') : null}
+      />
+    )
+  } else if (view === 'retake') {
+    content = (
+      <TestForm
+        key="retake"
+        title="Son test (yeniden deneme)"
+        intro="Sorular son testle aynı. Bu deneme, ilk son test sonucunun yerini almaz."
+        items={tests.B}
+        onFinish={finishRetake}
+      />
+    )
+  } else if (phase === 'pre') {
     content = (
       <TestForm
         key="pre"
@@ -206,6 +248,9 @@ function App() {
         firstTry={firstTry}
         total={total}
         comparison={comparison}
+        retakes={retakes}
+        onOpenLibrary={() => setView('library')}
+        onRetake={() => setView('retake')}
       />
     )
   } else if (finished) {
@@ -213,12 +258,17 @@ function App() {
       <div className="card">
         <h2>Kartlar tamamlandı!</h2>
         <p>
-          Puan: {points}, Seviye: {level}. Şimdi son teste geçip ne kadar
-          öğrendiğini ölçelim.
+          Puan: {points}, Seviye: {level}. Son teste geçmeden önce anlamadığın
+          konulara bakabilirsin.
         </p>
-        <button className="next" onClick={startPost}>
-          Son teste geç
-        </button>
+        <div className="actions">
+          <button className="next secondary" onClick={() => setView('library')}>
+            Konu kütüphanesi
+          </button>
+          <button className="next" onClick={startPost}>
+            Son teste geç
+          </button>
+        </div>
       </div>
     )
   } else {
@@ -244,7 +294,10 @@ function App() {
     <div className="layout">
       <aside className="side">
         <h1>Python Mikro Öğrenme</h1>
-        <p className="phase">Aşama: {PHASE_LABELS[phase]}</p>
+        <p className="phase">
+          Aşama: {PHASE_LABELS[phase]}
+          {participant ? ` · Kod: ${participant}` : ''}
+        </p>
 
         <div className="stats">
           <div className="stat">

@@ -10,6 +10,8 @@ export const DEFAULT_STATE = {
   phase: 'pre',
   preAnswers: null,
   postAnswers: null,
+  retakes: [],
+  libraryViews: {},
 }
 
 export function loadProgress() {

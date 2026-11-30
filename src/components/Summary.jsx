@@ -10,7 +10,19 @@ const CONCEPT_NAMES = {
   loops: 'Döngüler',
 }
 
-function Summary({ events, lessons, points, level, firstTry, total, comparison }) {
+function Summary({
+  events,
+  lessons,
+  points,
+  level,
+  firstTry,
+  total,
+  comparison,
+  retakes,
+  onOpenLibrary,
+  onRetake,
+  onExport,
+}) {
   const s = summarize(events)
   const title = (id) => lessons.find((l) => l.id === id)?.title ?? id
   const c = comparison
@@ -72,6 +84,19 @@ function Summary({ events, lessons, points, level, firstTry, total, comparison }
         </>
       )}
 
+      {retakes && retakes.length > 0 && (
+        <>
+          <h3>Yeniden denemeler</h3>
+          <ul className="hard">
+            {retakes.map((r, i) => (
+              <li key={i}>
+                {i + 1}. deneme: {r.correct} / {r.total}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       <h3>Öğrenme özeti</h3>
       <div className="summary">
         <div className="tile">
@@ -112,6 +137,24 @@ function Summary({ events, lessons, points, level, firstTry, total, comparison }
           ))}
         </ul>
       )}
+
+      <div className="actions">
+        {onOpenLibrary && (
+          <button className="next" onClick={onOpenLibrary}>
+            Konu kütüphanesi
+          </button>
+        )}
+        {onRetake && (
+          <button className="next secondary" onClick={onRetake}>
+            Son testi yeniden çöz
+          </button>
+        )}
+        {onExport && (
+          <button className="next secondary" onClick={onExport}>
+            Sonuçları indir
+          </button>
+        )}
+      </div>
     </div>
   )
 }
