@@ -11,6 +11,7 @@ import { createQueue, answerCurrent } from './adaptive/scheduler'
 import { compare, scoreTest } from './assessment/score'
 import { loadLog, appendEvent, clearLog } from './analytics/log'
 import { loadParticipant, clearParticipant } from './storage/participant'
+import { buildReport, reportFileName, downloadJson } from './export/exportResults'
 import { loadProgress, saveProgress, clearProgress } from './storage/progress'
 import './App.css'
 
@@ -182,6 +183,27 @@ function App() {
     persist({ retakes: updated })
   }
 
+    function exportResults() {
+    const report = buildReport({
+      participant,
+      state: {
+        phase,
+        points,
+        bestStreak,
+        correct,
+        firstTry,
+        preAnswers,
+        postAnswers,
+        retakes,
+        libraryViews,
+      },
+      events,
+      lessons,
+      tests,
+    })
+    downloadJson(reportFileName(participant), report)
+  }
+
   function reset() {
     if (
       !window.confirm(
@@ -248,6 +270,7 @@ function App() {
         firstTry={firstTry}
         total={total}
         comparison={comparison}
+        onExport={exportResults}
         retakes={retakes}
         onOpenLibrary={() => setView('library')}
         onRetake={() => setView('retake')}
