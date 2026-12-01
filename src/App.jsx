@@ -17,7 +17,7 @@ import { loadProgress, saveProgress, clearProgress } from './storage/progress'
 import './App.css'
 
 const POINTS_NEW = 10
-const POINTS_REPEAT = 5
+const POINTS_REPEAT = 2
 const POINTS_PER_LEVEL = 30
 const MAX_MS = 120000
 
