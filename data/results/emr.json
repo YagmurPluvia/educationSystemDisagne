@@ -1,0 +1,153 @@
+{
+  "app": "microlearn-python",
+  "version": "phase2-v1",
+  "exportedAt": "2026-12-01T10:15:18.751Z",
+  "participant": "emr",
+  "phase": "done",
+  "totals": {
+    "cards": 10,
+    "points": 100,
+    "bestStreak": 10,
+    "correct": 10,
+    "firstTry": 10
+  },
+  "preTest": {
+    "answers": [
+      2,
+      1,
+      2,
+      3,
+      1
+    ],
+    "correct": 5,
+    "total": 5,
+    "percent": 100
+  },
+  "postTest": {
+    "answers": [
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "correct": 5,
+    "total": 5,
+    "percent": 100
+  },
+  "comparison": {
+    "gain": 0,
+    "normalizedGain": null,
+    "byConcept": [
+      {
+        "concept": "variable",
+        "pre": true,
+        "post": true
+      },
+      {
+        "concept": "operators",
+        "pre": true,
+        "post": true
+      },
+      {
+        "concept": "conditions",
+        "pre": true,
+        "post": true
+      },
+      {
+        "concept": "lists",
+        "pre": true,
+        "post": true
+      },
+      {
+        "concept": "loops",
+        "pre": true,
+        "post": true
+      }
+    ]
+  },
+  "retakes": [],
+  "libraryViews": {},
+  "summary": {
+    "total": 10,
+    "correct": 10,
+    "accuracy": 100,
+    "firstTryRate": 100,
+    "retryRate": null,
+    "confirmRate": null,
+    "avgSeconds": 2,
+    "hardest": []
+  },
+  "events": [
+    {
+      "t": 1796120065931,
+      "id": "print",
+      "stage": "new",
+      "correct": true,
+      "ms": 941
+    },
+    {
+      "t": 1796120067856,
+      "id": "degisken",
+      "stage": "new",
+      "correct": true,
+      "ms": 1370
+    },
+    {
+      "t": 1796120069383,
+      "id": "veri-tipleri",
+      "stage": "new",
+      "correct": true,
+      "ms": 786
+    },
+    {
+      "t": 1796120075887,
+      "id": "operatorler",
+      "stage": "new",
+      "correct": true,
+      "ms": 5841
+    },
+    {
+      "t": 1796120077991,
+      "id": "kosullar",
+      "stage": "new",
+      "correct": true,
+      "ms": 1413
+    },
+    {
+      "t": 1796120081299,
+      "id": "listeler",
+      "stage": "new",
+      "correct": true,
+      "ms": 2521
+    },
+    {
+      "t": 1796120085271,
+      "id": "for-dongusu",
+      "stage": "new",
+      "correct": true,
+      "ms": 3317
+    },
+    {
+      "t": 1796120087471,
+      "id": "fonksiyonlar",
+      "stage": "new",
+      "correct": true,
+      "ms": 1454
+    },
+    {
+      "t": 1796120090583,
+      "id": "while-dongusu",
+      "stage": "new",
+      "correct": true,
+      "ms": 1830
+    },
+    {
+      "t": 1796120092447,
+      "id": "sozlukler",
+      "stage": "new",
+      "correct": true,
+      "ms": 990
+    }
+  ]
+}

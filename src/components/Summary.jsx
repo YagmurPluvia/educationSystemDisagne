@@ -1,4 +1,5 @@
 import { summarize } from '../analytics/summary'
+import Leaderboard from './Leaderboard'
 
 const pct = (v) => (v === null ? '–' : `%${v}`)
 
@@ -21,7 +22,10 @@ function Summary({
   retakes,
   onOpenLibrary,
   onRetake,
-  onExport,
+  onSave,
+  saveState,
+  leaderboard,
+  participant,
 }) {
   const s = summarize(events)
   const title = (id) => lessons.find((l) => l.id === id)?.title ?? id
@@ -138,6 +142,19 @@ function Summary({
         </ul>
       )}
 
+            {saveState === 'error' && (
+        <p className="error">
+          Kaydedilemedi. Proje npm run dev ile çalışıyor mu?
+        </p>
+      )}
+
+      {leaderboard && (
+        <>
+          <h3>Sıralama</h3>
+          <Leaderboard rows={leaderboard} me={participant} />
+        </>
+      )}
+      
       <div className="actions">
         {onOpenLibrary && (
           <button className="next" onClick={onOpenLibrary}>
@@ -149,9 +166,17 @@ function Summary({
             Son testi yeniden çöz
           </button>
         )}
-        {onExport && (
-          <button className="next secondary" onClick={onExport}>
-            Sonuçları indir
+                {onSave && (
+          <button
+            className="next secondary"
+            onClick={onSave}
+            disabled={saveState === 'saving'}
+          >
+            {saveState === 'saving'
+              ? 'Kaydediliyor...'
+              : saveState === 'saved'
+                ? 'Tekrar kaydet'
+                : 'Sonuçları kaydet'}
           </button>
         )}
       </div>

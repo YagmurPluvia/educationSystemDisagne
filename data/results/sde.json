@@ -1,0 +1,282 @@
+{
+  "app": "microlearn-python",
+  "version": "phase2-v1",
+  "exportedAt": "2026-12-01T10:13:46.247Z",
+  "participant": "sde",
+  "phase": "done",
+  "totals": {
+    "cards": 10,
+    "points": 80,
+    "bestStreak": 5,
+    "correct": 17,
+    "firstTry": 6
+  },
+  "preTest": {
+    "answers": [
+      1,
+      3,
+      0,
+      3,
+      1
+    ],
+    "correct": 2,
+    "total": 5,
+    "percent": 40
+  },
+  "postTest": {
+    "answers": [
+      2,
+      3,
+      0,
+      3,
+      2
+    ],
+    "correct": 2,
+    "total": 5,
+    "percent": 40
+  },
+  "comparison": {
+    "gain": 0,
+    "normalizedGain": 0,
+    "byConcept": [
+      {
+        "concept": "variable",
+        "pre": false,
+        "post": true
+      },
+      {
+        "concept": "operators",
+        "pre": false,
+        "post": false
+      },
+      {
+        "concept": "conditions",
+        "pre": false,
+        "post": false
+      },
+      {
+        "concept": "lists",
+        "pre": true,
+        "post": false
+      },
+      {
+        "concept": "loops",
+        "pre": true,
+        "post": true
+      }
+    ]
+  },
+  "retakes": [],
+  "libraryViews": {},
+  "summary": {
+    "total": 26,
+    "correct": 17,
+    "accuracy": 65,
+    "firstTryRate": 60,
+    "retryRate": 78,
+    "confirmRate": 57,
+    "avgSeconds": 1.1,
+    "hardest": [
+      {
+        "id": "veri-tipleri",
+        "wrong": 4
+      },
+      {
+        "id": "listeler",
+        "wrong": 3
+      },
+      {
+        "id": "operatorler",
+        "wrong": 1
+      },
+      {
+        "id": "for-dongusu",
+        "wrong": 1
+      }
+    ]
+  },
+  "events": [
+    {
+      "t": 1796119953516,
+      "id": "print",
+      "stage": "new",
+      "correct": true,
+      "ms": 993
+    },
+    {
+      "t": 1796119954952,
+      "id": "degisken",
+      "stage": "new",
+      "correct": true,
+      "ms": 733
+    },
+    {
+      "t": 1796119957332,
+      "id": "veri-tipleri",
+      "stage": "new",
+      "correct": false,
+      "ms": 1174
+    },
+    {
+      "t": 1796119959095,
+      "id": "operatorler",
+      "stage": "new",
+      "correct": false,
+      "ms": 989
+    },
+    {
+      "t": 1796119960772,
+      "id": "kosullar",
+      "stage": "new",
+      "correct": true,
+      "ms": 898
+    },
+    {
+      "t": 1796119963000,
+      "id": "veri-tipleri",
+      "stage": "retry",
+      "correct": false,
+      "ms": 1386
+    },
+    {
+      "t": 1796119965051,
+      "id": "operatorler",
+      "stage": "retry",
+      "correct": true,
+      "ms": 1467
+    },
+    {
+      "t": 1796119966744,
+      "id": "listeler",
+      "stage": "new",
+      "correct": false,
+      "ms": 1066
+    },
+    {
+      "t": 1796119968892,
+      "id": "veri-tipleri",
+      "stage": "retry",
+      "correct": false,
+      "ms": 1091
+    },
+    {
+      "t": 1796119970440,
+      "id": "for-dongusu",
+      "stage": "new",
+      "correct": false,
+      "ms": 970
+    },
+    {
+      "t": 1796119972031,
+      "id": "listeler",
+      "stage": "retry",
+      "correct": true,
+      "ms": 781
+    },
+    {
+      "t": 1796119973636,
+      "id": "veri-tipleri",
+      "stage": "retry",
+      "correct": true,
+      "ms": 970
+    },
+    {
+      "t": 1796119974923,
+      "id": "for-dongusu",
+      "stage": "retry",
+      "correct": true,
+      "ms": 774
+    },
+    {
+      "t": 1796119976840,
+      "id": "fonksiyonlar",
+      "stage": "new",
+      "correct": true,
+      "ms": 1014
+    },
+    {
+      "t": 1796119979004,
+      "id": "operatorler",
+      "stage": "confirm",
+      "correct": true,
+      "ms": 782
+    },
+    {
+      "t": 1796119980768,
+      "id": "listeler",
+      "stage": "confirm",
+      "correct": false,
+      "ms": 1038
+    },
+    {
+      "t": 1796119982336,
+      "id": "veri-tipleri",
+      "stage": "confirm",
+      "correct": false,
+      "ms": 854
+    },
+    {
+      "t": 1796119983752,
+      "id": "for-dongusu",
+      "stage": "confirm",
+      "correct": true,
+      "ms": 874
+    },
+    {
+      "t": 1796119985839,
+      "id": "listeler",
+      "stage": "retry",
+      "correct": true,
+      "ms": 638
+    },
+    {
+      "t": 1796119987404,
+      "id": "veri-tipleri",
+      "stage": "retry",
+      "correct": true,
+      "ms": 798
+    },
+    {
+      "t": 1796119992544,
+      "id": "while-dongusu",
+      "stage": "new",
+      "correct": true,
+      "ms": 4578
+    },
+    {
+      "t": 1796119994824,
+      "id": "sozlukler",
+      "stage": "new",
+      "correct": true,
+      "ms": 990
+    },
+    {
+      "t": 1796119996352,
+      "id": "listeler",
+      "stage": "confirm",
+      "correct": false,
+      "ms": 902
+    },
+    {
+      "t": 1796119998136,
+      "id": "veri-tipleri",
+      "stage": "confirm",
+      "correct": true,
+      "ms": 1238
+    },
+    {
+      "t": 1796119999728,
+      "id": "listeler",
+      "stage": "retry",
+      "correct": true,
+      "ms": 849
+    },
+    {
+      "t": 1796120001136,
+      "id": "listeler",
+      "stage": "confirm",
+      "correct": true,
+      "ms": 746
+    }
+  ]
+}

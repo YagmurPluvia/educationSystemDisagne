@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import lessons from './content/lessons.json'
 import tests from './content/tests.json'
 import LessonCard from './components/LessonCard'
@@ -11,7 +11,8 @@ import { createQueue, answerCurrent } from './adaptive/scheduler'
 import { compare, scoreTest } from './assessment/score'
 import { loadLog, appendEvent, clearLog } from './analytics/log'
 import { loadParticipant, clearParticipant } from './storage/participant'
-import { buildReport, reportFileName, downloadJson } from './export/exportResults'
+import { buildReport } from './export/exportResults'
+import { saveResults, fetchLeaderboard } from './export/api'
 import { loadProgress, saveProgress, clearProgress } from './storage/progress'
 import './App.css'
 
@@ -69,9 +70,15 @@ function App() {
   const [retakes, setRetakes] = useState(initial.retakes)
   const [libraryViews, setLibraryViews] = useState(initial.libraryViews)
   const [view, setView] = useState('main')
+  const [saveState, setSaveState] = useState('idle')
+  const [leaderboard, setLeaderboard] = useState(null)
   const [events, setEvents] = useState(() => loadLog())
-  const startRef = useRef(Date.now())
+  const startRef = useRef(null)
   const participant = loadParticipant()
+
+  useEffect(() => {
+    startRef.current = Date.now()
+  }, [step, phase, view])
 
   const total = lessons.length
   const finished = queue.length === 0
@@ -183,26 +190,34 @@ function App() {
     persist({ retakes: updated })
   }
 
-    function exportResults() {
-    const report = buildReport({
-      participant,
-      state: {
-        phase,
-        points,
-        bestStreak,
-        correct,
-        firstTry,
-        preAnswers,
-        postAnswers,
-        retakes,
-        libraryViews,
-      },
-      events,
-      lessons,
-      tests,
-    })
-    downloadJson(reportFileName(participant), report)
+  async function saveToProject() {
+    setSaveState('saving')
+    try {
+      const report = buildReport({
+        participant,
+        state: {
+          phase,
+          points,
+          bestStreak,
+          correct,
+          firstTry,
+          preAnswers,
+          postAnswers,
+          retakes,
+          libraryViews,
+        },
+        events,
+        lessons,
+        tests,
+      })
+      await saveResults(report)
+      setLeaderboard(await fetchLeaderboard())
+      setSaveState('saved')
+    } catch {
+      setSaveState('error')
+    }
   }
+
 
   function reset() {
     if (
@@ -270,7 +285,10 @@ function App() {
         firstTry={firstTry}
         total={total}
         comparison={comparison}
-        onExport={exportResults}
+        onSave={saveToProject}
+        saveState={saveState}
+        leaderboard={leaderboard}
+        participant={participant}
         retakes={retakes}
         onOpenLibrary={() => setView('library')}
         onRetake={() => setView('retake')}

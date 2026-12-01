@@ -434,3 +434,13 @@
   font-weight: 600;
   font-size: 14px;
 }
+
+.board tr.me td {
+  background: #fff3e0;
+  font-weight: 700;
+}
+
+.board td:first-child {
+  font-weight: 700;
+  color: #0f4c5c;
+}
